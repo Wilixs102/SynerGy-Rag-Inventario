@@ -34,3 +34,16 @@ El parche agrega los recursos del panel y adapta las páginas que usan `app_nav`
 3. Abre [INV-master](http://127.0.0.1:9898/Activos/index.sql), inicia sesión y pulsa **Consultar a Sysito**. Escribe «¿Cuántas laptops hay disponibles?» o usa **Hablar con Sysito**. Cierra el panel con **Esc** o con la **×**.
 
 La integración está configurada para los orígenes locales de INV-master en el puerto `9898` y la API de Sysito en `https://localhost:7079`. Las credenciales, bases de datos y los modelos se configuran en cada equipo.
+
+## Verificar la conexión al inventario
+
+Configura `ConnectionStrings:ActivosInformaticos` en Sysito con una cuenta de lectura para la misma base SQL Server que usa INV-master. En PowerShell 7 puedes definir la conexión para la sesión en la que vas a iniciar Sysito.
+
+```powershell
+$env:ConnectionStrings__ActivosInformaticos = Read-Host -Prompt 'Conexión de lectura de SQL Server' -MaskInput
+dotnet run --project .\SynerGy-Rag-Inventario --launch-profile https
+```
+
+En el navegador, [el diagnóstico de conexión](https://localhost:7079/api/diagnostico/sql) debe mostrar `conectado: true`. En el panel, pulsa **Disponibilidad** para consultar las laptops y ver el resultado al terminar. Esta consulta usa la vista `dbo.VistaEquipo` mediante la ruta validada de Proyecto-RAG.
+
+Si ya aplicaste el parche anterior, puedes actualizar Sysito desde esta rama, reiniciar su API y recargar INV-master para obtener el indicador de conexión y la visualización directa de los resultados.

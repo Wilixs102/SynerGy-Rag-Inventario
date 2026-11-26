@@ -276,7 +276,7 @@
     estado(e.detail.error ? 'error':'listo',e.detail.error ? 'No se pudo completar la consulta.' : 'Respuesta lista.');
     if(el('voz-automatico').checked)hablar();
   });
-  resumen = window.SysitoPersonalidad.saludo;
+  resumen = saludoPendiente ? window.SysitoPersonalidad.saludo : '';
   el('voz-respuesta').textContent = resumen;
   function iniciarSaludo() {
     voces();

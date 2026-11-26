@@ -23,6 +23,16 @@ if (vistaInventario) {
   document.body.classList.add('sysito-embedded');
   document.querySelector('.text-query').open = true;
   window.parent.postMessage('sysito:listo', origenInventario);
+  const conexion = $('conexion-inventario');
+  conexion.hidden = false;
+  fetch('/api/diagnostico/sql', { cache: 'no-store', signal: AbortSignal.timeout(12000) })
+    .then(async r => {
+      if (!r.ok || (await r.json()).conectado !== true) throw new Error();
+      conexion.textContent = 'Inventario conectado a SQL Server';
+    })
+    .catch(() => {
+      conexion.textContent = 'No se pudo comprobar la conexión de SQL Server. Intenta consultar.';
+    });
   document.addEventListener('keydown', evento => {
     if (evento.key === 'Escape') window.parent.postMessage('sysito:cerrar', origenInventario);
   });
@@ -289,6 +299,9 @@ $('f').addEventListener('submit', async e => {
       registrarBusqueda(pregunta, modoSolicitud, respuesta);
       controlador = null; carga(false); render();
       document.dispatchEvent(new CustomEvent("synergy:respuesta", { detail: respuesta }));
+      if (vistaInventario && !respuesta.cancelada) {
+        window.scrollTo(0, window.scrollY + $('resultados').getBoundingClientRect().top - 8);
+      }
     }
   }
 });
@@ -297,7 +310,13 @@ $('q').addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key 
 $('cancelar').addEventListener('click', () => controlador?.abort());
 $('anexos').addEventListener('change', render);
 for (const modo of ['inventario', 'actas']) $('modo-' + modo).addEventListener('click', () => seleccionarModo(modo));
-sugerencias.forEach(b => b.addEventListener('click', () => { seleccionarModo(/\bactas?\b/i.test(b.dataset.pregunta) ? 'actas' : 'inventario'); $('q').value = b.dataset.pregunta; $('q').setCustomValidity(''); $('q').focus(); }));
+sugerencias.forEach(b => b.addEventListener('click', () => {
+  seleccionarModo(/\bactas?\b/i.test(b.dataset.pregunta) ? 'actas' : 'inventario');
+  $('q').value = b.dataset.pregunta;
+  $('q').setCustomValidity('');
+  if (vistaInventario && b.hasAttribute('data-consulta-directa')) $('f').requestSubmit();
+  else $('q').focus();
+}));
 $('nueva').addEventListener('click', () => {
   controlador?.abort(); controlador = null; carga(false);
   respuesta = null; preguntaActual = ''; $('q').value = ''; $('q').setCustomValidity('');

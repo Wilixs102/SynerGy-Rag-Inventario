@@ -306,7 +306,7 @@ HcmV?d00001
 
 diff --git a/Web/assets/sysito-panel.js b/Web/assets/sysito-panel.js
 new file mode 100644
-index 0000000..496b25f
+index 0000000..4e474e8
 --- /dev/null
 +++ b/Web/assets/sysito-panel.js
 @@ -0,0 +1,69 @@
@@ -359,8 +359,8 @@ index 0000000..496b25f
 +    marco.append(iframe);
 +
 +    espera = setTimeout(() => {
-+      estado.textContent = 'Sysito no responde. Comprueba que esté iniciado o abre su pestaña.';
-+    }, 10000);
++      estado.textContent = 'Sysito está tardando en cargar. Puedes esperar o abrirlo en otra pestaña.';
++    }, 20000);
 +  });
 +
 +  cerrar.addEventListener('click', ocultar);
@@ -380,7 +380,7 @@ index 0000000..496b25f
 +  flotante.hidden = false;
 +})();
 diff --git a/sqlpage/templates/app_nav.handlebars b/sqlpage/templates/app_nav.handlebars
-index ee6d445..af3c699 100644
+index ee6d445..236322b 100644
 --- a/sqlpage/templates/app_nav.handlebars
 +++ b/sqlpage/templates/app_nav.handlebars
 @@ -1,4 +1,4 @@
@@ -409,5 +409,5 @@ index ee6d445..af3c699 100644
 +    <span>Consultar a Sysito</span>
 +  </button>
 +</div>
-+<script nonce="{{@csp_nonce}}" src="/assets/sysito-panel.js?v=1" defer></script>
++<script nonce="{{@csp_nonce}}" src="/assets/sysito-panel.js?v=2" defer></script>
 +{{/if}}
