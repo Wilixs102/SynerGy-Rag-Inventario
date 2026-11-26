@@ -10,6 +10,8 @@ public class RendimientoTests
 {
     [Theory]
     [InlineData("Que equipos tiene asignado Ana López")]
+    [InlineData("Que equipos tienen asignado Ana López")]
+    [InlineData("Qué equipos tienen asignados Ana López")]
     [InlineData("Equipos de Ana López con marca y modelo")]
     [InlineData("Equipos de Ana López, incluye marca, modelo y serie")]
     public void ListaPersonalConservaDetalleCompleto(string pregunta)
@@ -24,6 +26,8 @@ public class RendimientoTests
 
     [Theory]
     [InlineData("Que equipos tiene asignado Ana López")]
+    [InlineData("Que equipos tienen asignado Ana López")]
+    [InlineData("Qué equipos tienen asignados Ana López")]
     [InlineData("Cuantos equipos tiene Ana López")]
     public async Task CompaneroResueltoUsaConsultaRestringidaSinLlmNiVectores(string pregunta)
     {

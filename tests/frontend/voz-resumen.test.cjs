@@ -1,0 +1,11 @@
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const {resumir} = require('../../SynerGy-Rag-Inventario/wwwroot/voz-resumen.js');
+test('lee cantidades reales, no número de filas', () => assert.match(resumir({filas:[{total:37,tipo_equipo:'laptops'}]}), /laptops: 37/));
+test('no inventa un inventario para filas agregadas', () => assert.match(resumir({filas:[{valor:2000}]}), /1 filas de resultados/));
+test('no revela errores internos por voz', () => assert.doesNotMatch(resumir({error:'detalle interno de prueba'}), /detalle interno/));
+test('aclara identidad antes de hablar de equipos', () => assert.match(resumir({requiereAclaracion:true,candidatos:[{}]}), /identificar/));
+test('no atribuye actas a asignaciones actuales', () => assert.match(resumir({metodoGeneracion:'busqueda_vectorial_actas',filas:[{}]}), /no confirman/));
+test('detalle usa modelo sin leer identificadores', () => { const s=resumir({filas:[{IdEquipo:123,NombreCategoria:'COMPUTADOR',Descripcion:'Laptop',NombreMarca:'Marca',NombreModelo:'Modelo',Serie:'SECRETA'}]});assert.match(s,/Laptop, Marca, Modelo/);assert.doesNotMatch(s,/SECRETA|123/); });
+test('advierte sobre truncamiento',()=>assert.match(resumir({truncado:true,filas:[{IdEquipo:1}]}),/limitada/));
+test('no inventa resultados vacíos',()=>assert.match(resumir({filas:[]}),/No encontré/));

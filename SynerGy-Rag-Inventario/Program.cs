@@ -15,6 +15,12 @@ var builder = WebApplication.CreateBuilder(args.Where(a => a is not "--indexar-c
 
 // Controllers
 builder.Services.AddControllers();
+// Transcripción exclusivamente en el servicio de bucle local, sin destinos externos.
+builder.Services.AddHttpClient("VozLocal", client =>
+{
+    client.BaseAddress = new Uri("http://127.0.0.1:8765/");
+    client.Timeout = TimeSpan.FromSeconds(90);
+});
 
 // OpenAPI / Swagger
 builder.Services.AddOpenApi();

@@ -30,6 +30,7 @@ public static class ConsultasInventario
 
     public static ConsultaValidada? Crear(string pregunta, string? referenciaPersona = null)
     {
+        if (referenciaPersona is null && ConsultasPorMarca.Crear(pregunta) is { } marca) return marca;
         var tipos = Reconocer(pregunta);
         if (tipos.Count == 0 && referenciaPersona is null) return null;
         var texto = ConocimientoDominio.Normalizar(pregunta);
@@ -53,7 +54,7 @@ public static class ConsultasInventario
         foreach (var estado in new[] { @"\b(asignad[oa]s?|disponibles?|asignables?|libres?|bodega|baja|danad[oa]s?|averiad[oa]s?|extraviad[oa]s?|perdid[oa]s?|robad[oa]s?)\b" })
             texto = Regex.Replace(texto, estado, " ");
         // Si hay marca, fecha, negación, comparación u otro filtro, dejarlo al generador completo.
-        var permitidas = new HashSet<string>(("me puedes puede podria podrias ayudar ayudame mostrar muestrame muestra listar lista listado dame dar entregar entregame entregue quiero necesito ver buscar busca buscame cuanto cuantos cuanta cuantas cantidad total numero hay existen tenemos tengo son de del la el las los un una unos unas todos todas todo equipos equipo activos activo dispositivos dispositivo computador computadora computadoras computadoras portatiles en estado a al para y o tipo companero companera colaborador colaboradora custodio custodia que tiene estan se encuentran favor" ).Split(' '));
+        var permitidas = new HashSet<string>(("me puedes puede podria podrias ayudar ayudame mostrar muestrame muestra listar lista listado dame dar entregar entregame entregue quiero necesito ver buscar busca buscame cuanto cuantos cuanta cuantas cantidad total numero hay existen tenemos tengo son de del la el las los un una unos unas todos todas todo equipos equipo activos activo dispositivos dispositivo computador computadora computadoras computadoras portatiles en estado a al para y o tipo companero companera colaborador colaboradora custodio custodia que tiene tienen estan se encuentran favor" ).Split(' '));
         if (Regex.Matches(texto, @"[\p{L}\d@]+").Any(m => !permitidas.Contains(m.Value))) return null;
         if (tipos.Count == 0)
         {

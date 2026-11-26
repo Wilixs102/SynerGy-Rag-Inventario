@@ -15,6 +15,19 @@ try { const datos = JSON.parse(sessionStorage.getItem(historialClave) || '[]'); 
 const anexos = () => $('anexos').checked;
 const sugerencias = [...document.querySelectorAll('[data-pregunta]')];
 
+const parametros = new URLSearchParams(window.location.search);
+const origenInventario = parametros.get('origen');
+const vistaInventario = window.parent !== window && parametros.get('vista') === 'inventario'
+  && ['http://127.0.0.1:9898', 'http://localhost:9898'].includes(origenInventario);
+if (vistaInventario) {
+  document.body.classList.add('sysito-embedded');
+  document.querySelector('.text-query').open = true;
+  window.parent.postMessage('sysito:listo', origenInventario);
+  document.addEventListener('keydown', evento => {
+    if (evento.key === 'Escape') window.parent.postMessage('sysito:cerrar', origenInventario);
+  });
+}
+
 function icono(nombre) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('class', 'icon');
@@ -80,7 +93,7 @@ function carga(valor) {
 
 const etiquetas = {
   idequipo: 'Código de equipo', serie: 'Serie', nombremarca: 'Marca', nombremodelo: 'Modelo',
-  nombrecategoria: 'Categoría', descripcion: 'Descripción', usuariocustodioactivo: 'Custodio',
+  responsableactual: 'Responsable actual', nombrecategoria: 'Categoría', descripcion: 'Descripción', usuariocustodioactivo: 'Custodio',
   valorcompra: 'Valor de compra', fechacompra: 'Fecha de compra', fechaasignacion: 'Fecha de asignación',
   fechadevolucion: 'Fecha de devolución', idestadoasignacion: 'Estado de asignación',
   numerofactura: 'Factura', idubicacion: 'Ubicación', total: 'Total', tipoequipo: 'Tipo de equipo',
@@ -88,7 +101,7 @@ const etiquetas = {
 };
 function normalizar(clave) { return clave.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/gi, '').toLowerCase(); }
 function sensible(clave, valor) {
-  return /serie|correo|custodio|usuario|email|identificaci|factura|nombrecompleto|idequipo|idacta|numeroacta|^qr$/.test(normalizar(clave)) ||
+  return /responsable|serie|correo|custodio|usuario|email|identificaci|factura|nombrecompleto|idequipo|idacta|numeroacta|^qr$/.test(normalizar(clave)) ||
     (typeof valor === 'string' && valor.includes('@'));
 }
 function formato(valor) {
@@ -129,6 +142,7 @@ function detalleDispositivos(filas) {
     card.append(texto('h4', ['NombreMarca', 'NombreModelo'].filter(c => valorEquipo(fila,c)).map(visible).join(' · ') || 'Marca y modelo no registrados', 'device-model'));
     card.append(texto('p', 'Serie: ' + (anexos() ? 'Dato oculto' : formato(valorEquipo(fila, 'Serie'))), 'device-subtitle'));
     card.append(texto('p', valorEquipo(fila, 'Descripcion') ? visible('Descripcion') : 'Sin descripción registrada', 'device-description'));
+    if (Object.keys(fila).some(c=>normalizar(c)==='responsableactual')) card.append(texto('p', 'Responsable: ' + (valorEquipo(fila,'ResponsableActual') ? visible('ResponsableActual') : 'Sin custodio actual registrado'), 'device-subtitle'));
     const estado = valorEquipo(fila, 'IdEstadoAsignacion');
     card.append(texto('span', ({1:'Disponible',2:'Asignado',5:'En bodega',8:'De baja',9:'Dañado',10:'Extraviado',11:'Robado'})[estado] || 'Estado: ' + formato(estado), 'device-state'));
     const details = document.createElement('details');
@@ -161,6 +175,7 @@ function tabla(filas) {
   });
 }
 function render() {
+  $('resultados').hidden = !respuesta;
   actualizarControles();
   renderHistorial();
   $('empty').hidden = !!respuesta || ocupado;
@@ -216,6 +231,8 @@ function render() {
     : esActas ? 'Fuente: texto de actas activas. Los resultados están ordenados por distancia coseno; no se utiliza el generador SQL para esta búsqueda.' : 'Los resultados provienen de la consulta al inventario. El contexto recuperado ayuda a interpretar tu pregunta.';
   $('metric-context').textContent = contexto.length;
   $('truncado').hidden = !d.truncado;
+  $('descargar-reporte').hidden = !d.reporteDisponible || !!d.error || anexos();
+  $('reporte-estado').textContent = '';
   $('no-rows').hidden = filas.length > 0 || !!d.error || aclaracion || !!d.cancelada;
   $('table-wrap').hidden = !filas.length;
   tabla(filas);
@@ -241,6 +258,13 @@ $('f').addEventListener('submit', async e => {
   if (ocupado || anexos()) return;
   const pregunta = $('q').value.trim();
   if (!pregunta) { $('q').setCustomValidity('Escribe una pregunta para consultar el inventario.'); $('q').reportValidity(); return; }
+  const personal = window.SysitoPersonalidad?.responder(pregunta);
+  if (personal) {
+    respuesta = null; render();
+    document.dispatchEvent(new CustomEvent('synergy:personalidad', { detail: { pregunta, texto: personal } }));
+    return;
+  }
+  document.dispatchEvent(new Event("synergy:busqueda-inicio"));
   preguntaActual = pregunta;
   respuesta = null;
   const modoSolicitud = modoBusqueda === 'actas' || /\bactas?\b/i.test(pregunta) ? 'actas' : 'inventario';
@@ -264,6 +288,7 @@ $('f').addEventListener('submit', async e => {
       respuesta.tiempoTotalMs = performance.now() - comienzo;
       registrarBusqueda(pregunta, modoSolicitud, respuesta);
       controlador = null; carga(false); render();
+      document.dispatchEvent(new CustomEvent("synergy:respuesta", { detail: respuesta }));
     }
   }
 });
@@ -328,3 +353,21 @@ function renderHistorial() {
 }
 $('limpiar-historial').addEventListener('click', () => { historial = []; guardarHistorial(); renderHistorial(); });
 render();
+
+let descargandoReporte = false;
+$('descargar-reporte').addEventListener('click', async () => {
+  if (descargandoReporte || ocupado || anexos() || !respuesta?.reporteDisponible) return;
+  const pregunta = preguntaActual;
+  descargandoReporte = true; $('descargar-reporte').disabled = true;
+  $('reporte-estado').textContent = 'Preparando el reporte completo con datos actuales…';
+  try {
+    const r = await fetch('/api/reportes/inventario', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({pregunta}), signal:AbortSignal.timeout(60000)});
+    if (!r.ok) { const error = await r.json(); throw new Error(error.mensaje || 'No se pudo descargar el reporte.'); }
+    const archivo = await r.blob();
+    if (anexos()) return;
+    const url = URL.createObjectURL(archivo), a = document.createElement('a');
+    a.href = url; a.download = 'Reporte_inventario.csv'; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+    $('reporte-estado').textContent = 'Reporte descargado. Incluye todos los registros coincidentes, no solo los 100 de la vista previa.';
+  } catch (e) { $('reporte-estado').textContent = e.name === 'TimeoutError' ? 'La descarga tardó demasiado. Intenta con una marca o tipo específico.' : e.message; }
+  finally { descargandoReporte = false; $('descargar-reporte').disabled = false; }
+});

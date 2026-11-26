@@ -1,0 +1,413 @@
+diff --git a/Web/Activos/Actas/index.sql b/Web/Activos/Actas/index.sql
+index 3002c9a..5d95b9b 100644
+--- a/Web/Activos/Actas/index.sql
++++ b/Web/Activos/Actas/index.sql
+@@ -2,7 +2,10 @@ SELECT 'redirect' AS component, '/login.sql' AS link
+ WHERE NOT EXISTS (
+     SELECT 1 FROM dbo.SesionesLogin WHERE Token = sqlpage.cookie('session')
+ );
+-SELECT 'app_nav' AS component, 'actas' AS section;
++SELECT 'app_nav' AS component, 'actas' AS section,
++       CASE WHEN EXISTS (
++           SELECT 1 FROM dbo.SesionesLogin WHERE Token = sqlpage.cookie('session')
++       ) THEN 'visible' END AS sysito_enabled;
+ 
+ 
+ 
+diff --git a/Web/Activos/Actas/subir_pdf.sql b/Web/Activos/Actas/subir_pdf.sql
+index 4e10076..d7912b6 100644
+--- a/Web/Activos/Actas/subir_pdf.sql
++++ b/Web/Activos/Actas/subir_pdf.sql
+@@ -2,7 +2,10 @@ SELECT 'redirect' AS component, '/login.sql' AS link
+ WHERE NOT EXISTS (
+     SELECT 1 FROM dbo.SesionesLogin WHERE Token = sqlpage.cookie('session')
+ );
+-SELECT 'app_nav' AS component, 'actas' AS section;
++SELECT 'app_nav' AS component, 'actas' AS section,
++       CASE WHEN EXISTS (
++           SELECT 1 FROM dbo.SesionesLogin WHERE Token = sqlpage.cookie('session')
++       ) THEN 'visible' END AS sysito_enabled;
+ 
+ 
+ 
+diff --git a/Web/Activos/Asignacion/index.sql b/Web/Activos/Asignacion/index.sql
+index 4d77eec..60e9c0b 100644
+--- a/Web/Activos/Asignacion/index.sql
++++ b/Web/Activos/Asignacion/index.sql
+@@ -1,4 +1,7 @@
+-SELECT 'app_nav' AS component, 'asignaciones' AS section;
++SELECT 'app_nav' AS component, 'asignaciones' AS section,
++       CASE WHEN EXISTS (
++           SELECT 1 FROM dbo.SesionesLogin WHERE Token = sqlpage.cookie('session')
++       ) THEN 'visible' END AS sysito_enabled;
+ 
+ 
+ SELECT 'redirect' AS component, '/login.sql' AS link
+diff --git a/Web/Activos/Colaborador/crear.sql b/Web/Activos/Colaborador/crear.sql
+index 798e01e..8c40c23 100644
+--- a/Web/Activos/Colaborador/crear.sql
++++ b/Web/Activos/Colaborador/crear.sql
+@@ -2,7 +2,10 @@ SELECT 'redirect' AS component, '/login.sql' AS link
+ WHERE NOT EXISTS (
+     SELECT 1 FROM dbo.SesionesLogin WHERE Token = sqlpage.cookie('session')
+ );
+-SELECT 'app_nav' AS component, 'colaboradores' AS section;
++SELECT 'app_nav' AS component, 'colaboradores' AS section,
++       CASE WHEN EXISTS (
++           SELECT 1 FROM dbo.SesionesLogin WHERE Token = sqlpage.cookie('session')
++       ) THEN 'visible' END AS sysito_enabled;
+ 
+ 
+ 
+diff --git a/Web/Activos/Colaborador/editar.sql b/Web/Activos/Colaborador/editar.sql
+index e0216fa..b329988 100644
+--- a/Web/Activos/Colaborador/editar.sql
++++ b/Web/Activos/Colaborador/editar.sql
+@@ -2,7 +2,10 @@ SELECT 'redirect' AS component, '/login.sql' AS link
+ WHERE NOT EXISTS (
+     SELECT 1 FROM dbo.SesionesLogin WHERE Token = sqlpage.cookie('session')
+ );
+-SELECT 'app_nav' AS component, 'colaboradores' AS section;
++SELECT 'app_nav' AS component, 'colaboradores' AS section,
++       CASE WHEN EXISTS (
++           SELECT 1 FROM dbo.SesionesLogin WHERE Token = sqlpage.cookie('session')
++       ) THEN 'visible' END AS sysito_enabled;
+ 
+ 
+ 
+diff --git a/Web/Activos/Colaborador/index.sql b/Web/Activos/Colaborador/index.sql
+index 65d3bbd..b4b82f3 100644
+--- a/Web/Activos/Colaborador/index.sql
++++ b/Web/Activos/Colaborador/index.sql
+@@ -2,7 +2,10 @@ SELECT 'redirect' AS component, '/login.sql' AS link
+ WHERE NOT EXISTS (
+     SELECT 1 FROM dbo.SesionesLogin WHERE Token = sqlpage.cookie('session')
+ );
+-SELECT 'app_nav' AS component, 'colaboradores' AS section;
++SELECT 'app_nav' AS component, 'colaboradores' AS section,
++       CASE WHEN EXISTS (
++           SELECT 1 FROM dbo.SesionesLogin WHERE Token = sqlpage.cookie('session')
++       ) THEN 'visible' END AS sysito_enabled;
+ 
+ 
+ 
+diff --git a/Web/Activos/Devolucion/index.sql b/Web/Activos/Devolucion/index.sql
+index b9ff4bd..210e8d5 100644
+--- a/Web/Activos/Devolucion/index.sql
++++ b/Web/Activos/Devolucion/index.sql
+@@ -2,7 +2,10 @@ SELECT 'redirect' AS component, '/login.sql' AS link
+ WHERE NOT EXISTS (
+     SELECT 1 FROM dbo.SesionesLogin WHERE Token = sqlpage.cookie('session')
+ );
+-SELECT 'app_nav' AS component, 'devoluciones' AS section;
++SELECT 'app_nav' AS component, 'devoluciones' AS section,
++       CASE WHEN EXISTS (
++           SELECT 1 FROM dbo.SesionesLogin WHERE Token = sqlpage.cookie('session')
++       ) THEN 'visible' END AS sysito_enabled;
+ 
+ 
+ 
+diff --git a/Web/Activos/Equipo/crear.sql b/Web/Activos/Equipo/crear.sql
+index aecf0b0..b641e7d 100644
+--- a/Web/Activos/Equipo/crear.sql
++++ b/Web/Activos/Equipo/crear.sql
+@@ -1,4 +1,7 @@
+-SELECT 'app_nav' AS component, 'equipos' AS section;
++SELECT 'app_nav' AS component, 'equipos' AS section,
++       CASE WHEN EXISTS (
++           SELECT 1 FROM dbo.SesionesLogin WHERE Token = sqlpage.cookie('session')
++       ) THEN 'visible' END AS sysito_enabled;
+ 
+ 
+ SELECT 'redirect' AS component, '/login.sql' AS link
+diff --git a/Web/Activos/Equipo/editar.sql b/Web/Activos/Equipo/editar.sql
+index 4867af4..d044e22 100644
+--- a/Web/Activos/Equipo/editar.sql
++++ b/Web/Activos/Equipo/editar.sql
+@@ -1,4 +1,7 @@
+-SELECT 'app_nav' AS component, 'equipos' AS section;
++SELECT 'app_nav' AS component, 'equipos' AS section,
++       CASE WHEN EXISTS (
++           SELECT 1 FROM dbo.SesionesLogin WHERE Token = sqlpage.cookie('session')
++       ) THEN 'visible' END AS sysito_enabled;
+ 
+ -- 1. Botón Volver
+ SELECT 'html' AS component,
+diff --git a/Web/Activos/Equipo/index.sql b/Web/Activos/Equipo/index.sql
+index e7c2aae..ff596f8 100644
+--- a/Web/Activos/Equipo/index.sql
++++ b/Web/Activos/Equipo/index.sql
+@@ -1,4 +1,7 @@
+-SELECT 'app_nav' AS component, 'equipos' AS section;
++SELECT 'app_nav' AS component, 'equipos' AS section,
++       CASE WHEN EXISTS (
++           SELECT 1 FROM dbo.SesionesLogin WHERE Token = sqlpage.cookie('session')
++       ) THEN 'visible' END AS sysito_enabled;
+ 
+ -- ==========================================
+ -- 1. ENCABEZADO Y BOTÓN NUEVO
+diff --git a/Web/Activos/index.sql b/Web/Activos/index.sql
+index 33da8a4..9d7f146 100644
+--- a/Web/Activos/index.sql
++++ b/Web/Activos/index.sql
+@@ -3,7 +3,10 @@ WHERE NOT EXISTS (
+     SELECT 1 FROM dbo.SesionesLogin WHERE Token = sqlpage.cookie('session')
+ );
+ 
+-SELECT 'app_nav' AS component, 'inicio' AS section;
++SELECT 'app_nav' AS component, 'inicio' AS section,
++       CASE WHEN EXISTS (
++           SELECT 1 FROM dbo.SesionesLogin WHERE Token = sqlpage.cookie('session')
++       ) THEN 'visible' END AS sysito_enabled;
+ SELECT 'app_home' AS component;
+ 
+ SELECT 'Equipos' AS title,
+diff --git a/Web/assets/app.css b/Web/assets/app.css
+index 8d662fa..be3a2f5 100644
+--- a/Web/assets/app.css
++++ b/Web/assets/app.css
+@@ -55,3 +55,67 @@ body:has(.app-header) .table-responsive{border-radius:10px;border:1px solid var(
+ @media(max-width:640px){.app-header{padding:14px 0}.app-brand{font-size:22px}.app-nav{gap:2px;margin-bottom:8px;padding-bottom:14px}.app-nav a{padding:9px 12px;font-size:12px}.home-hero{grid-template-columns:1fr;padding:27px 24px;margin-bottom:28px}.home-hero h1{letter-spacing:-1px}.asset-illustration{display:none}.hero-secondary{margin-left:0;margin-top:18px;display:block}.section-caption{display:none}.module-grid{grid-template-columns:1fr}.module-card{padding:22px}.module-card p{min-height:0;max-width:none}.workflow-note{align-items:start;flex-wrap:wrap;padding:20px}.workflow-note>div{flex:1}.workflow-note>a{margin-left:44px}.login-layout{display:block;padding:24px 4px}.login-story{margin-bottom:28px}.login-story h1{font-size:36px;margin:25px 0 16px}.login-story .eyebrow,.login-feature{display:none}.login-panel{padding:26px}body:has(.app-header) .d-flex.justify-content-between{flex-wrap:wrap;gap:12px}body:has(.app-header) .d-flex.align-items-center:has(h2){flex-wrap:wrap;gap:12px}body:has(.app-header) h2.fw-bold{font-size:22px}body:has(.app-header) form.card{padding:20px!important}}
+ .empty-state{padding:48px 24px;text-align:center;border:1px dashed #c4dceb;border-radius:12px;background:#eef7fc;margin:24px 0}.empty-state h3{font-size:19px;margin:14px 0 10px;letter-spacing:-.4px}.empty-state p{max-width:460px;margin:0 auto;color:var(--app-muted);line-height:1.8;font-size:13px}
+ @media print{.app-header,.app-nav,.skip-link{display:none}body{background:white}}
++
++.sysito-flotante{
++  position:fixed;
++  right:max(16px,env(safe-area-inset-right));
++  bottom:max(16px,env(safe-area-inset-bottom));
++  z-index:1040;
++  display:grid;
++  justify-items:end;
++  gap:9px;
++}
++.sysito-flotante[hidden],.sysito-panel[hidden],.sysito-panel-estado[hidden]{display:none}
++.sysito-abrir{
++  display:flex;
++  align-items:center;
++  gap:8px;
++  min-height:48px;
++  padding:5px 15px 5px 6px;
++  border:1px solid #245672;
++  border-radius:28px;
++  background:var(--app-primary);
++  color:white;
++  box-shadow:0 6px 18px #10406333;
++  font-size:13px;
++  font-weight:650;
++}
++.sysito-abrir:hover{background:var(--app-action)}
++.sysito-abrir img{border-radius:50%;background:#144344}
++.sysito-panel{
++  display:flex;
++  flex-direction:column;
++  width:min(460px,calc(100vw - 32px));
++  height:min(660px,calc(100vh - 84px));
++  height:min(660px,calc(100dvh - 84px));
++  border:1px solid #cfdee8;
++  border-radius:15px;
++  overflow:hidden;
++  background:#fff;
++  box-shadow:0 12px 40px #10406330;
++}
++.sysito-panel-header{
++  display:flex;
++  align-items:center;
++  gap:8px;
++  padding:7px 9px 7px 12px;
++  border-bottom:1px solid var(--app-line);
++  min-height:45px;
++}
++.sysito-panel-header h2{margin:0 auto 0 0;font-size:14px;font-weight:650;color:var(--app-ink)}
++.sysito-panel-header a{font-size:11px;color:var(--app-action)}
++.sysito-cerrar{
++  width:34px;
++  height:34px;
++  flex-shrink:0;
++  border:0;
++  border-radius:7px;
++  background:var(--app-accent);
++  color:var(--app-ink);
++  font-size:20px;
++  line-height:1;
++}
++.sysito-panel-estado{margin:0;padding:8px 12px;background:var(--app-accent);font-size:12px;color:var(--app-muted)}
++.sysito-marco{flex:1;min-height:0}
++.sysito-marco iframe{display:block;width:100%;height:100%;border:0}
++@media print{.sysito-flotante{display:none}}
+diff --git a/Web/assets/sysito-avatar.webp b/Web/assets/sysito-avatar.webp
+new file mode 100644
+index 0000000000000000000000000000000000000000..0b2897b2bb82d7be3f4945c00a738c89ad0b9d0a
+GIT binary patch
+literal 3158
+zcmV-c45{-{Nk&Fa3;+OEMM6+kP&gn$3;+NSGXR|dDsBL706sYwibEnHp%hAXj35Jq
+zpbR>qZK>(s-nlwD`c@B@x0B3Qn=hj6<^MnrE+1wJ^<T+;IeF9KbI@MkZszJK@=w1X
+zlK$uWjqKloKOTRw^$Yxy`XBl)4gJfOJJ2J#|L{M$`0Hv}-_P{kiJ$F1u72rroq6A|
+zC-Xn-fA)XJ{!ILOf6xAh&yUf+_W#lR1%EL9yZ<ly-}vu*zhU3G-pzls2+m}=cMb2i
+z&2?t1_DyW?E6ja8+63{w!<T(7hFSGvL*At=p7bpS<B3euIiMm90v5qRz#eX0+8GNs
+zoQKkq8B4+w8Wrl0-0C}f>5h!k7=|Qj)!L##t^ag@Ew>hR893*Q+lMT4%Su$#?O~|2
+zF*ZyaC0#?OO`vn>HRe@`quj<a_XOspVy2^5IFg(-J$U@#!}x-A=sEP?h7e@$I&GtY
+zM4FUs@zB1fF*2WpAIRr;QQIt!x18MP@&DIdhtW@U169;F1D9AIkL$d5{_)S1R$t0v
+zGTI|X(=Eraz6q*rDF5}3+sNXkBx1JbU#ldb0RH`;w`6;ytXNPP&-|r)ZrCc2P;UbN
+z@BSl`)#lXqnYZG=+piPGC)-Up7wtNc6uzt6q92=<`1$;p4@~gG-r=#ISuEi=#f7@~
+z*9;XK%`f;lO*+E~k&~zRnBmY{DNeRI9_E)K^yf>~2;&HHeR>mum$KHIMG9e*zB85s
+z_Cf9E(y=@$jyEUg*VsT`QsPxtXLlDRk|kmz$1E)^n**)$^I!aM%Cz-m(@n~5SRTmG
+z-^{5nB&trVur$^)E?7XlqkSFaW&MXT{y2@yB2yxmx-?wM%Dc$Q`Rt#3cUiREq2Vor
+zuPQi&mRd|0^ByAlxplqx^yOc6c4)hSM7dOJaI<dX!Cd2dj{722QRe7>OqcqstJ&}r
+zy~=EuCgv{Ni_H-732mMRQnhD~He%dWT#7zy`;x=-p0@q?u&VAwo7upG_{3G^tf-~j
+z^Qcpv2ci>1Jsn-U6*!MBxWxy*@840y1WytfsgTUbvVvz2XO;EMg=|{3PEGPb@MHho
+z5O6YYt-SOchr=fnIm(n7cYW%A%ur<o0$r22M@(07!D$ff_I>{(&!?Q%mFiip*@`a2
+zz~Y9eVz1b)Nzofm<31PQL3FR(1yl)K2Gs5oRI*ErJLRu&8uU5@vMep?%^DclLmyCK
+zHQ=jS0U^C0d0jXKj&@@)jKCPjMcamJZ}(QyWsCeH9TJoNee<#HVSMbZb*Ym1HqxsV
+zM$=U=POC|L?YtZ8hi$XV%pE*7-=PpKYWlp6=7n05L)jSaP|J*L@jL!=EAufC)mLxV
+z;p9grMm;8}Ice2xpHl+rV@wUU4#LaZkNFrn+d<a~HG+q_9l=i+UmPDyzdv7Fsvuik
+z{jLL)kBCLyk6WI0Z)m*?u3?wh8t1HvtNbp}&8O0hTC>sWB6rtRYjar&_nuT>Oze9b
+zaB5B`Ph{I=1zEGFupcyr5L!l3kCB%LWc}xo#+PG-CQ~UtX(4XeBA>7Wz_Jcx;37jR
+zY~&XS+wokdQ<^H<<@xIOq=D~dCD>)TmFZbi8%gK;Z>|9^4Z2-O^JNsO-qXEB^6cb2
+zEwXu=6Bm&`mo!XycnksKIx*!pt2SH;|45U+4P<&$YKnO>8k#u<!zriS4Ef>|Xvabz
+z(}uN>%R52dFA8L!Zb_PlSk%Cf7Rp-;OIwF8oc=v^!us9^t0c~$gF0st#l0}F$it|D
+z^ei%m9|nMNLJd@J{XZPez1w3#O9n4X7wc#kvbr)K<mgU%M@q6NE^0rDlXPO=Y|>57
+z`+79T9sCEzke6K{38VwrLf47FeIdC<HGvhoOnNul^*I*ocl&LD=h=p*x76}y@Acrq
+za3WY=_*DFV%mNFMT;cRZ0l)_Pjs{_?927tHna^e`oZRx7Dh7Vf1^JL%Y!l&(M;_+m
+zs*OYJI3#gJQ-=rC!NFluU&_v;aWGtr3n}(Mr51Km1`6@BTbl<rS1aOcU=T2&AVnz&
+zi6Aw&4GdVB7+b@c(h>k__O(D$5(USn-zq1|k3V+lm75<^B{8}jQM$GEm;1NUN>Bn4
+z527gf?l860tbez+hY#V{>6zQz%U`mi=ND}nT*rWHrNUg%wZ&dSV9k`hHkP}0TH(om
+zHPsyTyUSoQOCq(r9310=dC$-FEh8uXZ(>K$8wR8=Cr7L)pj_7~Rhq?dyt27T1$b3M
+zmaLrwRiu&Mv!;(lpDs1u=KLq!Ux1ZATj#OMO<;7MC(0CBvMpS{#QgpxYi`r{)7vYn
+zKJsHUwuTTGn$HtABIRNnV8u^!P=e{-%$Ha2Ft;#pX158ZK#mjhL@W<I_?i<ch$C-4
+zE*D??jz}!fvprs7Oj#F|2Mnz2%0BJ}@`RAV)`kvTpBF865BXtr?1#)~ZxzQbRl|Ac
+z96JY(2t@M$$vGec&;27D!>NJ10afN@g}k}EV8MdT7h--Bni)?|vU%;zH^kj+Y_(vh
+z;=b%{*cJD5j6wOZ@Mi%&&h@3t6df%4n}VL|3=m2*AZ}!WY#yUN9|iHoqJLB<_7f-(
+zmH8Fr_gN#HRPBcqr$~PRlxP<+On9EZ(v^cctI}KeWGvOu0dt`DQkhVgT?DsH2@ksu
+z3;b{6Wtb8!snbf6x)|KX<w;1~Qa_JWh5*fIwX01;00yWG6$``ZhygM-g5NYugRtzh
+zlSE&mcPP!_qkh{OLuY%GEFYtQh#eJN8qdlcil+_AXO~*i*~tpKYzOHZyze6+nmV9^
+zC;(iK^5af_gZU@2XS@l?*8Z<;8?g>yPz5D2=Q@}igN+F)@Hs^PMe>3ePEOfL8}GC)
+z9AZ@L3G6tlvv%BC9*XsUgA9#6?;VZI5B$?+0Z-vl#K*r8knXB}vC76SZ;!R2m)h`;
+zx!Y~Xz(9iu_Qh-g{VxBPD1ym<l_eGW=i!F#y%|#}iwWA3jN`|A@(c)$)E*?*Bm4*J
+zy|}3#&p&EeM-P0~1-ViQ0+|7rD-XVQh^J#yQxXqd=v&PEkP^PEW`V7>gN=SpWy7mo
+z8?mE16WdLQB7S7FXr-=+Ts^~Z(q`GEoh@I9q<X#CSS*bDf&zRrC1Eqs>_`;k52<At
+zQ2Nu|15{8jN1QxBbT}pIn(&-uyk?iq-31H3KygPU(f0RDc^CTmr)qmvd>DypTLA_g
+z-0y)K_uI8E{g&bvw9$iB2`}^Cb2=8ibExXdEniFOMHPB4o?w0OL%<oIu(vx##--=)
+zzkQ&hWhsBUiVpsQks4;Ule<=WG#8Zbblq=$oywE<uyMplkc4(kAEi@?=dUwzi-Ahr
+z2YvoalTnWQ9kIc^rZ0&d?n5=_F0jajR1e0sb#{f!POZ^(Mg|j3E8J{bScaY1;uboz
+zo#LbBDEFci`*U3ExwSCMJ)p7yr_-@-W}F`CTx6+_8L*UTd$O{bnqaHv=QW{nkSyU$
+zOcRD$1g@*DajZn0%^&pd;$>;5!s674qYAXGhy)uw2d|aLYbAz!_EceLZB=ClDPVKe
+zZ7|9>#Q5IQ0Ps|}@x$!)QZDa<Hm?xumLXDC1QNp&NFT0rZ8R?(b}Fn{0;>&Y0s@#m
+zCWlv>iL7@fOGSJ{YkCZSbb!aT;pq^A5o6mY%l(WB9`Kwo@!MuOz7#;<W{2sTbY8J8
+zMqLJH<BYJci+~P2+YS7}=NeGjk@czdLzHFF|KpuXDjO&9p(DRM=@}%jxnrW<9u*zA
+zfG`5NID%xjII}T!lW8V>>oxo<QdP&$_`<7me#lcU5xW013hk8Fp4yC^fq5iLBk$$`
+zo3HPs%J`R1<DmopDXvSXOzA<d=)}tQ>mvNbO>xBT!udJC@hP$~{`X}~E_4s4ISFL#
+zax*_9Fy>zjsw|oAZyab_8`PW<iQ)E;CTqha{D)?6G{8ezHvS2L`R*s-^%91hwlh?~
+z;Hnv(f-mB&tU29}e3*9njnl{hP2QDj1+=y%|DQZZZ)J|xyI5)m>r4mt2S`4h@hJ;x
+z>r4R|RiZxBP&}A5@}%~k+%eX~J)PP`9Qb5+DPOCz8^fzuF|>nt-NtqcvS3?_C3(}J
+wPwbD+%IU_LYY*@B&>@Oq*%kh}XeL_geqCLn>G=PY7SEoU=@qt-Yl<&G0CBN3;s5{u
+
+literal 0
+HcmV?d00001
+
+diff --git a/Web/assets/sysito-panel.js b/Web/assets/sysito-panel.js
+new file mode 100644
+index 0000000..496b25f
+--- /dev/null
++++ b/Web/assets/sysito-panel.js
+@@ -0,0 +1,69 @@
++'use strict';
++
++(() => {
++  const origenSysito = 'https://localhost:7079';
++  const orígenesLocales = ['http://127.0.0.1:9898', 'http://localhost:9898'];
++  const flotante = document.getElementById('sysito-flotante');
++  if (!flotante || !orígenesLocales.includes(location.origin)) return;
++
++  const abrir = document.getElementById('sysito-abrir');
++  const panel = document.getElementById('sysito-panel');
++  const cerrar = document.getElementById('sysito-cerrar');
++  const estado = document.getElementById('sysito-panel-estado');
++  const marco = document.getElementById('sysito-marco');
++  let iframe;
++  let espera;
++
++  function ocultar() {
++    clearTimeout(espera);
++    iframe?.remove();
++    iframe = null;
++    panel.hidden = true;
++    abrir.setAttribute('aria-expanded', 'false');
++    abrir.focus();
++  }
++
++  abrir.addEventListener('click', () => {
++    if (!panel.hidden) {
++      ocultar();
++      return;
++    }
++
++    panel.hidden = false;
++    abrir.setAttribute('aria-expanded', 'true');
++    cerrar.focus();
++    estado.hidden = false;
++    estado.textContent = 'Conectando con Sysito…';
++    const url = new URL('/', origenSysito);
++    url.searchParams.set('vista', 'inventario');
++    url.searchParams.set('origen', location.origin);
++
++    iframe = document.createElement('iframe');
++    iframe.title = 'Sysito, asistente de inventario';
++    iframe.referrerPolicy = 'no-referrer';
++    iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-downloads');
++    iframe.setAttribute('allow', 'microphone ' + origenSysito);
++    iframe.src = url.href;
++    marco.append(iframe);
++
++    espera = setTimeout(() => {
++      estado.textContent = 'Sysito no responde. Comprueba que esté iniciado o abre su pestaña.';
++    }, 10000);
++  });
++
++  cerrar.addEventListener('click', ocultar);
++  document.addEventListener('keydown', evento => {
++    if (evento.key === 'Escape' && !panel.hidden) ocultar();
++  });
++  window.addEventListener('message', evento => {
++    if (!iframe || evento.origin !== origenSysito || evento.source !== iframe.contentWindow) return;
++    if (evento.data === 'sysito:listo') {
++      clearTimeout(espera);
++      estado.hidden = true;
++    } else if (evento.data === 'sysito:cerrar') {
++      ocultar();
++    }
++  });
++
++  flotante.hidden = false;
++})();
+diff --git a/sqlpage/templates/app_nav.handlebars b/sqlpage/templates/app_nav.handlebars
+index ee6d445..af3c699 100644
+--- a/sqlpage/templates/app_nav.handlebars
++++ b/sqlpage/templates/app_nav.handlebars
+@@ -1,4 +1,4 @@
+-<link rel="stylesheet" href="/assets/app.css?v=synergy-blue-1">
++<link rel="stylesheet" href="/assets/app.css?v=synergy-blue-sysito-1">
+ <a class="skip-link" href="#workspace">Saltar al contenido</a>
+ <header class="app-header">
+   <a class="app-brand" href="/Activos/index.sql" aria-label="SynerGy, inicio">
+@@ -17,3 +17,21 @@
+   <a href="/Activos/Colaborador/index.sql" {{#if (eq section "colaboradores")}}aria-current="page"{{/if}}>Colaboradores</a>
+ </nav>
+ <div id="workspace" class="workspace-anchor" tabindex="-1"></div>
++{{#if (eq sysito_enabled "visible")}}
++<div id="sysito-flotante" class="sysito-flotante" hidden>
++  <section id="sysito-panel" class="sysito-panel" role="dialog" aria-labelledby="sysito-panel-titulo" hidden>
++    <header class="sysito-panel-header">
++      <h2 id="sysito-panel-titulo">Consulta de inventario</h2>
++      <a href="https://localhost:7079/" target="_blank" rel="noopener noreferrer">Abrir en pestaña</a>
++      <button id="sysito-cerrar" class="sysito-cerrar" type="button" aria-label="Cerrar Sysito">×</button>
++    </header>
++    <p id="sysito-panel-estado" class="sysito-panel-estado" role="status"></p>
++    <div id="sysito-marco" class="sysito-marco"></div>
++  </section>
++  <button id="sysito-abrir" class="sysito-abrir" type="button" aria-expanded="false" aria-controls="sysito-panel" aria-haspopup="dialog">
++    <img src="/assets/sysito-avatar.webp" alt="" width="35" height="35">
++    <span>Consultar a Sysito</span>
++  </button>
++</div>
++<script nonce="{{@csp_nonce}}" src="/assets/sysito-panel.js?v=1" defer></script>
++{{/if}}

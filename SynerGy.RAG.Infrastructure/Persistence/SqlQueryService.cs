@@ -1,4 +1,4 @@
-﻿using Microsoft.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using SynerGy.RAG.Application.Interfaces;
 using System.Data;
 using SynerGy.RAG.Infrastructure.Security;
@@ -57,8 +57,11 @@ public class SqlQueryService : ISqlQueryService
             """ + consulta, correo, cancellationToken);
     }
 
+    public Task<IReadOnlyList<Dictionary<string, object?>>> ConsultarReporteAsync(string sql, CancellationToken cancellationToken = default)
+        => EjecutarAsync(sql, null, cancellationToken, 100001);
+
     private async Task<IReadOnlyList<Dictionary<string, object?>>> EjecutarAsync(
-        string sql, string? correo, CancellationToken cancellationToken)
+        string sql, string? correo, CancellationToken cancellationToken, int maxFilas = 101)
     {
         var resultados =
             new List<Dictionary<string, object?>>();
@@ -77,7 +80,7 @@ public class SqlQueryService : ISqlQueryService
         await using var reader =
             await command.ExecuteReaderAsync(cancellationToken);
 
-        while (resultados.Count < 101 && await reader.ReadAsync(cancellationToken))
+        while (resultados.Count < maxFilas && await reader.ReadAsync(cancellationToken))
         {
             var fila =
                 new Dictionary<string, object?>();

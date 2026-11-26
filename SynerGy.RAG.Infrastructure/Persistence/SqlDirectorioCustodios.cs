@@ -25,7 +25,7 @@ public class SqlDirectorioCustodios(string connectionString) : IDirectorioCustod
         }
         else
         {
-            var palabras = nombreOCorreo.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            var palabras = System.Text.RegularExpressions.Regex.Split(nombreOCorreo.Trim(), @"[\s,.;:\-]+").Where(p => p.Length > 0).ToArray();
             if (palabras.Length is < 1 or > 8) return [];
             for (var i = 0; i < palabras.Length; i++)
             {

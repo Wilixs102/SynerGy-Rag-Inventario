@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -6,6 +6,9 @@ namespace SynerGy.RAG.Application.Interfaces;
 
 public interface ISqlQueryService
 {
+    Task<IReadOnlyList<Dictionary<string, object?>>> ConsultarReporteAsync(string sql, CancellationToken cancellationToken = default)
+        => throw new NotSupportedException("Reporte no configurado.");
+
     Task<bool> ProbarConexionAsync(
         CancellationToken cancellationToken = default);
 

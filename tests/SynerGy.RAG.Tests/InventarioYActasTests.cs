@@ -36,7 +36,7 @@ public class InventarioYActasTests
     }
 
     [Theory]
-    [InlineData("¿Cuántas laptops DELL hay?")]
+    [InlineData("¿Cuántas laptops de marca desconocida hay?")]
     [InlineData("¿Cuántas laptops se compraron en 2025?")]
     [InlineData("Lista las laptops que no están asignadas")]
     [InlineData("¿Cuál es el valor total de las laptops?")]

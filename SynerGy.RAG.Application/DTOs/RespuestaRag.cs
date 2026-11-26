@@ -12,6 +12,7 @@ public record RespuestaRag(
     public string? Mensaje { get; init; }
     public Custodio? Custodio { get; init; }
     public IReadOnlyList<Custodio> Candidatos { get; init; } = [];
+    public bool ReporteDisponible { get; init; }
     public bool Truncado { get; init; }
     public bool SqlReutilizado { get; init; }
     public string MetodoGeneracion { get; init; } = "sin_generacion";

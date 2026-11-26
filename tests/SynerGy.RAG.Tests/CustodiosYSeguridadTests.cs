@@ -9,6 +9,8 @@ namespace SynerGy.RAG.Tests;
 public class CustodiosYSeguridadTests
 {
     [Theory]
+    [InlineData("Equipos de Alvaro, Demo", "Alvaro, Demo")]
+    [InlineData("Equipos de Álvaro Démo", "Álvaro Démo")]
     [InlineData("Muéstrame los equipos asignados a María Pérez", "María Pérez")]
     [InlineData("Dame los equipos asignados de Juan Pérez", "Juan Pérez")]
     [InlineData("¿Qué equipos tiene Ana López?", "Ana López")]

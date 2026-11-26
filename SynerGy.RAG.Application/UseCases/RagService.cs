@@ -125,7 +125,7 @@ public class RagService : IRagService
             var filas = custodio is null ? await _sql.ConsultarAsync(sql, cancellationToken)
                 : await _sql.ConsultarCustodioAsync(sql, custodio.Correo, cancellationToken);
             return new RespuestaRag(pregunta, sql, filas.Take(MaxFilas).ToList(), null, sw.ElapsedMilliseconds)
-                { Contexto = contexto, Custodio = custodio, Truncado = filas.Count > MaxFilas,
+                { ReporteDisponible = custodio is null && plantilla is not null && ConsultasPorMarca.Crear(pregunta) is not null, Contexto = contexto, Custodio = custodio, Truncado = filas.Count > MaxFilas,
                     MetodoGeneracion = plantilla is null ? "modelo_local" : "consulta_validada", SqlReutilizado = desdeCache,
                     Mensaje = string.Join(" ", new[] {custodio is null ? null : $"Consulta de equipos asignados a {custodio.Nombre}.", plantilla?.Explicacion}.Where(m => m is not null)) };
         }

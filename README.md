@@ -1,5 +1,7 @@
 # SynerGy RAG Inventario
 
+[Integración de Sysito en INV-master](integrations/inv-master/README.md)
+
 Asistente local para consultar activos informáticos y recuperar texto de actas mediante lenguaje natural. Integra **.NET 10**, **Ollama**, validación sintáctica de T-SQL y búsqueda vectorial exacta en **SQL Server 2025**.
 
 **Entrega consolidada:** 30/10/2026. **Corte de evidencias:** 29/10/2026. El PDF académico está en [output/pdf/Avance_Consolidado_SynerGy_RAG.pdf](output/pdf/Avance_Consolidado_SynerGy_RAG.pdf).
